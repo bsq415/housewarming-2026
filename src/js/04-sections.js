@@ -216,6 +216,7 @@ const Tower = (() => {
   const sideEls = $$('.win.side', svg);
   let shown = -1, homeOn = false;
   function onScroll() {
+    if (svg.classList.contains('off')) return;
     const r = wrap.getBoundingClientRect();
     const p = clamp((innerHeight * .95 - r.top) / (r.height * .9), 0, 1);
     const n = Math.floor(p * els.length * .62);

@@ -22,6 +22,7 @@ const BLESS = ['安居乐业', '福满华堂', '紫气东来', '金玉满堂', '
 const CHIP_BLESS = ['乔迁大吉', '安居乐业', '福满华堂', '金玉满堂', '宅吉人和', '万事顺遂'];
 const DANMU = ['乔迁大吉！', '恭喜恭喜，新家真好', '安居乐业', '福满华堂', '金玉满堂', '紫气东来', '宅吉人和', '万事顺遂', '岁岁平安', '新居落成，喜气盈门', '吉星高照', '红红火火', '新家温暖，常来常往', '阖家欢乐', '蓬荜生辉', '鸿运当头', '门迎百福 户纳千祥'];
 
+const ScrollHooks = [];
 const Store = {
   get(k, d) { try { const v = localStorage.getItem('wyb:' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem('wyb:' + k, JSON.stringify(v)); } catch (e) { } },

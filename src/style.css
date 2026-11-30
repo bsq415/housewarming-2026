@@ -361,8 +361,47 @@ html.motion .gold { animation: none; }
 .btn-ghost { border: 1px solid rgba(124, 11, 18, .35); color: var(--red-deep); }
 .place-note { margin-top: 14px; text-align: center; font-size: 13px; color: rgba(244, 229, 198, .6); letter-spacing: .06em; }
 
+/* 3D 新居 */
+.tower.off { display: none; }
+.t3 { position: relative; height: 470px; perspective: 1050px; perspective-origin: 50% 32%; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none;
+  background: linear-gradient(transparent 70%, rgba(43, 13, 27, .0)); }
+.t3:active { cursor: grabbing; }
+.t3::before { content: ""; position: absolute; left: -10%; right: -10%; bottom: 46px; height: 150px; opacity: .9;
+  background:
+    linear-gradient(#1b1631, #1b1631) 2% 100% / 15% 70% no-repeat,
+    linear-gradient(#211a3a, #211a3a) 16% 100% / 9% 48% no-repeat,
+    linear-gradient(#1b1631, #1b1631) 84% 100% / 16% 82% no-repeat,
+    linear-gradient(#211a3a, #211a3a) 97% 100% / 10% 52% no-repeat;
+  -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
+.t3-scene { position: absolute; left: 50%; top: 80%; width: 0; height: 0; transform-style: preserve-3d; will-change: transform; }
+.t3-face { position: absolute; left: 0; top: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; transform-origin: 50% 100%;
+  background: linear-gradient(180deg, #3b3060, #251e42); box-shadow: inset 0 0 0 1px rgba(214, 168, 79, .55); }
+.t3-face.right, .t3-face.left { background: linear-gradient(180deg, #2c2450, #1b1634); }
+.t3-win { position: absolute; inset: 10px 9px 6px; display: grid; grid-template-rows: repeat(11, 1fr); gap: 7px 7px; }
+.t3-win .w { background: #2a2443; border-radius: 1px; box-shadow: inset 0 -1px 0 rgba(214, 168, 79, .22); transition: background .5s ease, box-shadow .5s ease; }
+.t3-win .w.on { background: #ffcf72; box-shadow: 0 0 6px rgba(255, 200, 110, .55); }
+.t3-win .w.home.on { background: #fff0b8; box-shadow: 0 0 10px 3px rgba(255, 210, 120, .95), 0 0 26px 8px rgba(255, 170, 80, .55); animation: homeGlow 1.6s ease-in-out infinite alternate; }
+@keyframes homeGlow { to { box-shadow: 0 0 14px 5px rgba(255, 220, 140, 1), 0 0 36px 12px rgba(255, 170, 80, .65); } }
+.t3-shade { position: absolute; inset: 0; background: #070512; opacity: .3; pointer-events: none; will-change: opacity; }
+.t3-top { position: absolute; left: 0; top: 0; transform-origin: 50% 50%; background: #2c2448; box-shadow: inset 0 0 0 2px rgba(214, 168, 79, .6), inset 0 0 0 9px #241d3d, inset 0 0 0 10px rgba(214, 168, 79, .35); }
+.t3-sign { position: absolute; left: 0; top: 0; width: 80px; height: 40px; display: grid; place-items: center; align-content: center; border-radius: 3px;
+  background: #7c0b12; box-shadow: inset 0 0 0 1px #d6a84f; color: var(--gold-hi); line-height: 1; backface-visibility: hidden; }
+.t3-sign b { font-family: var(--f-latin); font-weight: 600; font-size: 22px; }
+.t3-sign small { position: absolute; top: -16px; font-size: 10px; letter-spacing: .3em; color: rgba(251, 230, 174, .75); white-space: nowrap; }
+.t3-ground { position: absolute; left: -210px; top: -210px; width: 420px; height: 420px; border-radius: 50%; transform: rotateX(90deg);
+  background: radial-gradient(circle, rgba(0, 0, 0, .55) 0, rgba(0, 0, 0, .35) 28%, rgba(42, 12, 30, .35) 50%, transparent 70%); }
+.t3-ring { position: absolute; left: -150px; top: -150px; width: 300px; height: 300px; border-radius: 50%; transform: rotateX(90deg); border: 1px solid rgba(214, 168, 79, .45); box-shadow: 0 0 0 10px rgba(214, 168, 79, .06); }
+.t3-tag { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; transition: opacity .6s; }
+.t3-tag span { position: absolute; left: -52px; top: -17px; width: 104px; height: 34px; border-radius: 17px; display: grid; place-items: center; white-space: nowrap;
+  background: #b3141c; box-shadow: inset 0 0 0 1px #fbe6ae, 0 6px 18px rgba(0, 0, 0, .45); color: var(--gold-hi); font-size: 15px; letter-spacing: .06em;
+  transform: scale(.6); opacity: 0; transition: transform .6s cubic-bezier(.3, 1.6, .5, 1), opacity .4s; }
+.t3-tag i { position: absolute; left: 0; top: 17px; width: 1px; height: 30px; background: linear-gradient(#fbe6ae, transparent); opacity: 0; transition: opacity .6s .2s; }
+.t3-tag.on span { transform: none; opacity: 1; }
+.t3-tag.on i { opacity: 1; }
+.t3-tip { margin-top: -18px; text-align: center; font-size: 13px; letter-spacing: .2em; color: rgba(244, 229, 198, .6); }
+
 /* 刮刮乐 */
-.scratch { position: relative; display: inline-block; padding: 8px 26px; margin-top: 8px; border-radius: 10px; border: 1px dashed rgba(251, 230, 174, .35); }
+.scratch { position: relative; display: inline-block; min-width: 250px; text-align: center; padding: 8px 26px; margin-top: 8px; border-radius: 10px; border: 1px dashed rgba(251, 230, 174, .35); }
 .sc-foil { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 10px; touch-action: none; cursor: grab; transition: opacity .7s ease, transform .7s ease; }
 .scratch.done .sc-foil { opacity: 0; transform: scale(1.06); pointer-events: none; }
 .scratch.done + .sc-hint { opacity: 0; }

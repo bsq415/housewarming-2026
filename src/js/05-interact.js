@@ -196,6 +196,7 @@ $('#blessForm').addEventListener('submit', e => {
     links.forEach((a, i) => a.classList.toggle('on', i === cur));
     Dial.onScroll(); Tower.onScroll();
     if (Gate.opened) { revealScan(); Danmu.check(); }
+    ScrollHooks.forEach(f => f());
   }
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   addEventListener('resize', update);

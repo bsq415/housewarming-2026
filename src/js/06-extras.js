@@ -15,8 +15,10 @@
     ctx.fillStyle = g; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(0, 0, W, H, 10) : ctx.rect(0, 0, W, H); ctx.fill();
     for (let i = 0; i < W * H / 9; i++) { ctx.fillStyle = Math.random() < .5 ? 'rgba(255,248,220,.5)' : 'rgba(110,70,15,.28)'; ctx.fillRect(Math.random() * W, Math.random() * H, 1, 1); }
     ctx.strokeStyle = 'rgba(110,70,15,.45)'; ctx.lineWidth = 1; ctx.strokeRect(5.5, 5.5, W - 11, H - 11);
-    ctx.fillStyle = 'rgba(90,52,8,.85)'; ctx.font = `${Math.round(H * .42)}px "WYB Brush", KaiTi, serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(HINT.split('').join(' '), W / 2, H / 2 + 1);
+    const label = HINT.split('').join(' ');
+    const fs = Math.min(H * .42, (W - 36) / (label.length * .62));
+    ctx.fillStyle = 'rgba(90,52,8,.85)'; ctx.font = `${Math.round(fs)}px "WYB Brush", KaiTi, serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(label, W / 2, H / 2 + 1, W - 30);
   }
   function at(e) { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
   function scrape(e) {
