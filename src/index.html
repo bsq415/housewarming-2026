@@ -32,9 +32,9 @@
 
 <!-- 门 -->
 <section class="gate" id="gate" aria-label="汪府大门，叩门环打开请柬">
-  <div class="gate-stars"></div>
-  <svg class="gate-cloud a" data-cloud viewBox="0 0 300 120" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"></svg>
-  <svg class="gate-cloud b" data-cloud viewBox="0 0 300 120" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"></svg>
+  <div class="gate-stars" data-depth="6"></div>
+  <svg class="gate-cloud a" data-depth="18" data-cloud viewBox="0 0 300 120" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"></svg>
+  <svg class="gate-cloud b" data-depth="26" data-cloud viewBox="0 0 300 120" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"></svg>
   <div class="gate-title">
     <div class="gt-l1">二〇二六 · 十二月六日</div>
     <div class="gt-l2 brush gold">叩门入宅 · 同贺乔迁</div>
@@ -86,7 +86,7 @@
 
   <!-- 首屏 -->
   <section class="hero" id="top">
-    <svg class="hero-eave draw" viewBox="0 0 360 172" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+    <svg class="hero-eave draw" data-depth="14" viewBox="0 0 360 172" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
       <path pathLength="1" d="M66 36 Q180 28 294 36"/>
       <path pathLength="1" d="M66 36 C60 30 58 22 64 14 C66 22 70 26 78 28"/>
       <path pathLength="1" d="M294 36 C300 30 302 22 296 14 C294 22 290 26 282 28"/>
@@ -100,11 +100,11 @@
       <path pathLength="1" style="--d:.8s" d="M60 120 V113 H70 V120 M100 120 V113 H110 V120 M140 120 V113 H150 V120 M175 120 V113 H185 V120 M210 120 V113 H220 V120 M250 120 V113 H260 V120 M290 120 V113 H300 V120"/>
       <path pathLength="1" style="--d:.9s" d="M66 140 V172 M294 140 V172 M66 143 C82 143 94 139 102 130 M294 143 C278 143 266 139 258 130"/>
     </svg>
-    <svg class="hero-cloud" data-cloud viewBox="0 0 300 120" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"></svg>
-    <svg class="hero-cloud c2" data-cloud viewBox="0 0 300 120" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"></svg>
+    <svg class="hero-cloud" data-depth="24" data-cloud viewBox="0 0 300 120" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"></svg>
+    <svg class="hero-cloud c2" data-depth="34" data-cloud viewBox="0 0 300 120" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"></svg>
 
     <p class="hero-kicker">汪府 · 乔迁志喜</p>
-    <h1 class="title brush" aria-label="新居之喜"><span class="gold" style="--i:0">新</span><span class="gold" style="--i:1">居</span><span class="gold" style="--i:2">之</span><span class="gold" style="--i:3">喜</span></h1>
+    <h1 class="title brush" data-depth="-6" aria-label="新居之喜"><span class="gold" style="--i:0">新</span><span class="gold" style="--i:1">居</span><span class="gold" style="--i:2">之</span><span class="gold" style="--i:3">喜</span></h1>
     <p class="hero-sub rv">诚邀亲朋好友莅临新居<br>共贺乔迁之喜</p>
     <div class="hero-meta rv" style="--d:.15s">
       <div><b>12.06</b><small>星期日</small></div>
@@ -113,8 +113,8 @@
     </div>
     <div class="scroll-cue" aria-hidden="true"><span>展开请柬</span><i></i></div>
 
-    <svg class="osmanthus" id="osmanthus" viewBox="0 0 300 300" aria-hidden="true"></svg>
-    <svg class="lattice" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+    <svg class="osmanthus" data-depth="-12" id="osmanthus" viewBox="0 0 300 300" aria-hidden="true"></svg>
+    <svg class="lattice" data-depth="10" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
       <defs>
         <clipPath id="latClip"><path d="M200 36 L200 200 L36 200 Z"/></clipPath>
         <pattern id="latP" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 0H20V20H0Z M5 5H15V15H5Z M10 0V5 M10 15V20 M0 10H5 M15 10H20" fill="none" stroke="currentColor" stroke-width="1"/></pattern>
@@ -203,8 +203,8 @@
 
   <!-- 叁 · 新居 -->
   <section class="sec place" id="place">
-    <div class="stars" id="stars"></div>
-    <div class="moon" aria-hidden="true"></div>
+    <div class="stars" data-depth="8" id="stars"></div>
+    <div class="moon" data-depth="18" aria-hidden="true"></div>
     <div class="wrap" style="position:relative">
       <header class="ch-head rv">
         <span class="ch-no brush">叁</span>
@@ -300,6 +300,7 @@
         </div>
         <button class="btn btn-gold cracker-btn" type="button" id="fireBtn">点燃电子鞭炮</button>
         <p class="cracker-cap">城里不让放，就在这里噼里啪啦一回</p>
+        <p class="cracker-cap" id="shakeHint" hidden>摇一摇手机，也能点燃</p>
       </div>
     </div>
   </section>

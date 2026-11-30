@@ -69,6 +69,7 @@ const Gate = (() => {
   layout(); addEventListener('resize', layout);
   function open() {
     if (opened) return; opened = true;
+    Motion.request();
     Sound.unlock();
     Sound.knock();
     gate.classList.add('knock');
@@ -106,20 +107,6 @@ $('#musicBtn').addEventListener('click', () => {
   Sound.unlock(); Sound.setOn(!Sound.on); syncMusicBtn();
   toast(Sound.on ? '古筝声起' : '已静音');
 });
-
-/* ===== 首屏金箔随指针/陀螺仪流光 ===== */
-(function heroShine() {
-  const hero = $('.hero'); const title = $('.title');
-  let raf = 0, tx = null;
-  function apply() { raf = 0; if (tx == null) return; title.querySelectorAll('.gold').forEach(s => { s.style.animation = 'none'; s.style.setProperty('--sx', tx + '%'); }); }
-  hero.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; tx = clamp(e.clientX / innerWidth * 100, 0, 100); if (!raf) raf = requestAnimationFrame(apply); });
-  hero.addEventListener('pointerleave', () => { tx = null; title.querySelectorAll('.gold').forEach(s => { s.style.animation = ''; }); });
-  addEventListener('deviceorientation', e => {
-    if (e.gamma == null) return;
-    FX.tilt = clamp(e.gamma / 45, -1, 1);
-    tx = clamp(50 + e.gamma * 1.4, 0, 100); if (!raf) raf = requestAnimationFrame(apply);
-  }, { passive: true });
-})();
 
 /* ===== 家书：逐列书写，然后盖章 ===== */
 (function letter() {

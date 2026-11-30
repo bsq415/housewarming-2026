@@ -139,9 +139,11 @@ $('#blessForm').addEventListener('submit', e => {
   const fullH = TOP + PAIRS * GAP + 26;
   box.style.setProperty('--rope', fullH + 'px');
   let busy = false;
-  btn.addEventListener('click', () => {
+  function fire(shake) {
     if (busy) return; busy = true; btn.disabled = true; btn.textContent = '噼里啪啦……';
     Sound.unlock();
+    if (navigator.vibrate) { try { navigator.vibrate(Array.from({ length: 22 }, (_, i) => i % 2 ? 60 : 28)); } catch (e) { } }
+    if (shake) { toast('摇一摇，鞭炮响了！'); FX.rain(50, 'red'); }
     box.classList.add('burning');
     const order = fcs.slice().reverse();
     const step = REDUCED ? 30 : 95;
@@ -155,7 +157,10 @@ $('#blessForm').addEventListener('submit', e => {
       FX.burst(r.left + r.width / 2, r.top + r.height / 2, { n: 9, pal: 'red', power: 5.5, sparks: .45, up: .2 });
       if (i === order.length - 1) setTimeout(finish, 260);
     }, i * step + rand(-20, 20)));
-  });
+  }
+  btn.addEventListener('click', () => fire(false));
+  Motion.onShake(() => { if (Gate.opened) fire(true); });
+  if (Motion.hasMotion && $('#shakeHint')) $('#shakeHint').hidden = false;
   function finish() {
     box.classList.remove('burning');
     Sound.boom();
