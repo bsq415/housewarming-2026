@@ -1,0 +1,4 @@
+.fontcache/
+*.jpg
+*.png
+node_modules/
