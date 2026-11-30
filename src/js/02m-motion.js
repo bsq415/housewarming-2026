@@ -4,6 +4,7 @@ const Motion = (() => {
   let base = null, attached = false, raf = 0, lastA = null, energy = 0, lastShake = 0;
   const shakeCbs = [];
   let layers = [], golds = [];
+  const goldGrad = document.getElementById('wGold');
   const HAS_MOTION = typeof window.DeviceMotionEvent !== 'undefined' && ('ontouchstart' in window || navigator.maxTouchPoints > 0);
 
   function collect() {
@@ -42,6 +43,7 @@ const Motion = (() => {
     const sx = (50 + st.x * 46).toFixed(1) + '%';
     for (const g of golds) g.style.setProperty('--sx', sx);
     FX.tilt = st.x;
+    if (goldGrad) goldGrad.setAttribute('gradientTransform', `translate(${(st.x * 420).toFixed(0)} 0)`);
     if (Math.abs(st.x - st.tx) > .002 || Math.abs(st.y - st.ty) > .002) kick();
   }
   function kick() { if (!raf) raf = requestAnimationFrame(frame); }

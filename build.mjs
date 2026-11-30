@@ -3,6 +3,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { extractGlyphs } from './tools/glyphs.mjs';
 
 const ROOT = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));
 const rd = p => fs.readFile(path.join(ROOT, p), 'utf8');
@@ -32,10 +33,10 @@ const FONTS = [
 ];
 
 await fs.mkdir(path.join(ROOT, '.fontcache'), { recursive: true });
-async function cached(url, kind) {
-  const f = path.join(ROOT, '.fontcache', crypto.createHash('sha1').update(url).digest('hex') + (kind === 'css' ? '.css' : '.woff2'));
+async function cached(url, kind, ua = UA) {
+  const f = path.join(ROOT, '.fontcache', crypto.createHash('sha1').update(url + ua).digest('hex') + (kind === 'css' ? '.css' : '.font'));
   try { const b = await fs.readFile(f); return kind === 'css' ? b.toString('utf8') : b; } catch { }
-  const r = await fetch(url, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(30000) });
+  const r = await fetch(url, { headers: { 'User-Agent': ua }, signal: AbortSignal.timeout(30000) });
   if (!r.ok) throw new Error(`${r.status} ${url.slice(0, 120)}`);
   const body = kind === 'css' ? await r.text() : Buffer.from(await r.arrayBuffer());
   await fs.writeFile(f, body);
@@ -65,10 +66,26 @@ for (const F of FONTS) {
   console.log(`${F.family.padEnd(10)} ${String([...F.text].length).padStart(4)} 字  ${(bytes / 1024).toFixed(1)} KB`);
 }
 
+// 逐笔书写：标了 data-write 的元素里的字，取 TrueType 轮廓拆成笔画
+const WRITE = uniq([...html.matchAll(/data-write[^>]*>([^<]+)</g)].map(m => m[1]).join('').replace(/\s/g, ''));
+let glyphJS = 'const GLYPHS = null;';
+if (WRITE) {
+  const sheet = await cached(`https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&text=${encodeURIComponent(WRITE)}`, 'css', 'Mozilla/5.0');
+  const src = (sheet.match(/url\(([^)]+)\)\s*format\('truetype'\)/) || [])[1];
+  if (src) {
+    const ttf = await cached(src, 'font', 'Mozilla/5.0');
+    const data = extractGlyphs(ttf, [...WRITE], 'skeleton');
+    const json = JSON.stringify(data);
+    glyphJS = `const GLYPHS = ${json};`;
+    const counts = Object.entries(data.g).map(([c, v]) => c + v.k.length).join(' ');
+    console.log(`逐笔字形 ${Object.keys(data.g).length}/${[...WRITE].length} 字  ${(json.length / 1024).toFixed(1)} KB  笔画数 ${counts}`);
+  }
+}
+
 const fill = (s, key, val) => s.split(key).join(val);
 let out = html;
 out = fill(out, '/*__FONTS__*/', faces);
 out = fill(out, '/*__CSS__*/', css);
-out = fill(out, '/*__JS__*/', `(function(){'use strict';\n${js}\n})();`);
+out = fill(out, '/*__JS__*/', `(function(){'use strict';\n${glyphJS}\n${js}\n})();`);
 await fs.writeFile(path.join(ROOT, 'index.html'), out);
 console.log(`字体合计 ${(total / 1024).toFixed(1)} KB，index.html ${(Buffer.byteLength(out) / 1024).toFixed(1)} KB`);

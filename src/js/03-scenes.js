@@ -50,10 +50,25 @@ $$('[data-cloud]').forEach(s => { s.innerHTML = cloudMarkup(); s.classList.add('
 
 /* ===== 揭示动画 ===== */
 const revealIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => {
-  es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revealIO.unobserve(e.target); } });
+  es.forEach(e => { if (e.isIntersecting) { revealIO.unobserve(e.target); onReveal(e.target); } });
 }, { rootMargin: '0px 0px -8% 0px', threshold: .12 }) : null;
+const pendingRv = new Set();
+/* 兜底：有的内置浏览器 IntersectionObserver 不可靠，滚动时再按位置检查一遍 */
+function revealScan() {
+  if (!pendingRv.size) return;
+  const vh = innerHeight;
+  pendingRv.forEach(el => { const r = el.getBoundingClientRect(); if (r.top < vh * .92 && r.bottom > 0) { revealIO && revealIO.unobserve(el); onReveal(el); } });
+}
+function onReveal(el) {
+  if (!pendingRv.delete(el) && el.classList.contains('in')) return;
+  el.classList.add('in');
+  const d = parseFloat(getComputedStyle(el).getPropertyValue('--d')) || 0;
+  setTimeout(() => el.classList.add('inked'), (d + 1.6) * 1000);
+  if (el.matches('.ch-head')) { Ink.bloom(el); Writer.start(el.querySelector('[data-write]'), .3); }
+  else if (el.hasAttribute('data-write')) Writer.start(el, .2);
+}
 function armReveal() {
-  $$('.rv').forEach(el => { if (el.closest('.hero')) return; revealIO ? revealIO.observe(el) : el.classList.add('in'); });
+  $$('.rv').forEach(el => { if (el.closest('.hero')) return; pendingRv.add(el); revealIO ? revealIO.observe(el) : onReveal(el); });
 }
 
 /* ===== 门 ===== */
@@ -84,6 +99,7 @@ const Gate = (() => {
       gate.classList.add('through');
       document.body.classList.remove('locked');
       $('.hero').classList.add('entered');
+      Writer.start($('.title'), .25);
       $('#musicBtn').classList.add('show');
       $('#rail').classList.add('show');
       syncMusicBtn();

@@ -17,6 +17,8 @@
 <body class="locked">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <linearGradient id="wGold" gradientUnits="userSpaceOnUse" x1="-300" y1="-900" x2="1300" y2="200" spreadMethod="reflect"><stop offset="0" stop-color="#8a5a17"/><stop offset=".14" stop-color="#d9a94f"/><stop offset=".26" stop-color="#fff0c0"/><stop offset=".36" stop-color="#e2b35a"/><stop offset=".5" stop-color="#a7741f"/><stop offset=".64" stop-color="#f0cf7f"/><stop offset=".72" stop-color="#fff6d6"/><stop offset=".84" stop-color="#cf9a3d"/><stop offset="1" stop-color="#8a5a17"/></linearGradient>
+  <pattern id="wFoilP" patternUnits="userSpaceOnUse" width="360" height="360"><image width="360" height="360" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .96 0 0 0 0 .82 1.7 0 0 0 -.78'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"/></pattern>
   <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="d"/><feComposite in="d" in2="t" operator="arithmetic" k1="0" k2="1" k3="-.22" k4=".08"/></filter>
   <filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </svg>
@@ -104,7 +106,7 @@
     <svg class="hero-cloud c2" data-depth="34" data-cloud viewBox="0 0 300 120" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"></svg>
 
     <p class="hero-kicker">汪府 · 乔迁志喜</p>
-    <h1 class="title brush" data-depth="-6" aria-label="新居之喜"><span class="gold" style="--i:0">新</span><span class="gold" style="--i:1">居</span><span class="gold" style="--i:2">之</span><span class="gold" style="--i:3">喜</span></h1>
+    <h1 class="title brush gold" data-depth="-6" data-write data-gold data-speed=".75">新居之喜</h1>
     <p class="hero-sub rv">诚邀亲朋好友莅临新居<br>共贺乔迁之喜</p>
     <div class="hero-meta rv" style="--d:.15s">
       <div><b>12.06</b><small>星期日</small></div>
@@ -129,7 +131,7 @@
     <div class="wrap">
       <header class="ch-head rv">
         <span class="ch-no brush">序</span>
-        <h2 class="ch-title brush">家书一封</h2>
+        <h2 class="ch-title brush" data-write>家书一封</h2>
         <p class="ch-sub">致亲朋好友</p>
       </header>
       <div class="paper rv" style="--d:.1s">
@@ -154,7 +156,7 @@
     <div class="wrap">
       <header class="ch-head rv">
         <span class="ch-no brush">壹</span>
-        <h2 class="ch-title brush">吉日</h2>
+        <h2 class="ch-title brush" data-write>吉日</h2>
         <p class="ch-sub">乔迁之日</p>
       </header>
       <div class="date-line rv">
@@ -184,7 +186,7 @@
     <div class="wrap">
       <header class="ch-head rv">
         <span class="ch-no brush">贰</span>
-        <h2 class="ch-title brush">良辰</h2>
+        <h2 class="ch-title brush" data-write>良辰</h2>
         <p class="ch-sub">十二时辰 · 午时</p>
       </header>
       <div class="dial-wrap rv" id="dialWrap">
@@ -208,7 +210,7 @@
     <div class="wrap" style="position:relative">
       <header class="ch-head rv">
         <span class="ch-no brush">叁</span>
-        <h2 class="ch-title brush">新居</h2>
+        <h2 class="ch-title brush" data-write>新居</h2>
         <p class="ch-sub">璟都府</p>
       </header>
       <p class="place-lead rv">万家灯火，有一盏为你而亮</p>
@@ -230,7 +232,7 @@
     <div class="wrap">
       <header class="ch-head rv">
         <span class="ch-no brush">肆</span>
-        <h2 class="ch-title brush">回执</h2>
+        <h2 class="ch-title brush" data-write>回执</h2>
         <p class="ch-sub">告诉主人你会来</p>
       </header>
       <form class="card rv" id="rsvpForm" novalidate>
@@ -282,7 +284,7 @@
     <div class="wrap">
       <header class="ch-head rv">
         <span class="ch-no brush">贺</span>
-        <h2 class="ch-title brush">满堂喜气</h2>
+        <h2 class="ch-title brush" data-write>满堂喜气</h2>
         <p class="ch-sub">点一下飘过的祝福</p>
       </header>
       <div class="danmaku" id="danmaku" aria-hidden="true"></div>
@@ -307,7 +309,7 @@
 
   <footer class="finale" id="finale">
     <div class="wrap">
-      <div class="finale-title brush gold rv">敬候光临</div>
+      <div class="finale-title brush gold rv" data-write data-gold data-speed=".6">敬候光临</div>
       <div class="finale-host rv" style="--d:.15s">汪俞伯 <small>敬邀</small></div>
       <p class="finale-info rv" style="--d:.25s">2026年12月6日 星期日 中午12点<br>璟都府12栋602</p>
       <button class="btn btn-line" type="button" id="toTop">回到门口</button>    </div>

@@ -107,14 +107,16 @@ const Danmu = (() => {
     const m = getComputedStyle(b).transform; b.style.transform = m === 'none' ? '' : m; b.classList.add('pop');
     setTimeout(() => b.remove(), 320);
   });
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(es => {
-      visible = es[0].isIntersecting;
-      clearInterval(timer);
-      if (visible) { for (let i = 0; i < 3; i++) setTimeout(loop, i * 380); timer = setInterval(loop, 1100); }
-    }, { threshold: .05 }).observe(box);
+  function setVisible(v) {
+    if (v === visible) return;
+    visible = v; clearInterval(timer);
+    if (visible) { for (let i = 0; i < 3; i++) setTimeout(loop, i * 380); timer = setInterval(loop, 1100); }
   }
-  return { push(t, mine) { queue.unshift({ t, mine }); if (visible) loop(); } };
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => setVisible(es[0].isIntersecting), { threshold: .05 }).observe(box);
+  return {
+    push(t, mine) { queue.unshift({ t, mine }); if (visible) loop(); },
+    check() { const r = box.getBoundingClientRect(); setVisible(r.top < innerHeight && r.bottom > 0); },
+  };
 })();
 $('#blessForm').addEventListener('submit', e => {
   e.preventDefault();
@@ -193,6 +195,7 @@ $('#blessForm').addEventListener('submit', e => {
     secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * .45) cur = i; });
     links.forEach((a, i) => a.classList.toggle('on', i === cur));
     Dial.onScroll(); Tower.onScroll();
+    if (Gate.opened) { revealScan(); Danmu.check(); }
   }
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   addEventListener('resize', update);
