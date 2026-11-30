@@ -206,6 +206,7 @@
   <!-- 叁 · 新居 -->
   <section class="sec place" id="place">
     <div class="stars" data-depth="8" id="stars"></div>
+    <div class="sky" id="sky" aria-hidden="true"></div>
     <div class="moon" data-depth="18" aria-hidden="true"></div>
     <div class="wrap" style="position:relative">
       <header class="ch-head rv">
@@ -219,10 +220,19 @@
       </div>
       <div class="addr rv">
         <div class="addr-name brush gold">璟都府</div>
-        <div class="addr-unit"><b>12</b>栋<b>602</b>室</div>
+        <div class="addr-unit scratch" id="scratch"><span><b>12</b>栋<b>602</b>室</span><canvas class="sc-foil" tabindex="0" role="button" aria-label="揭开门牌"></canvas></div>
+        <p class="sc-hint">用手指刮开金箔</p>
         <div class="addr-actions">
           <button class="btn btn-gold" type="button" id="copyAddr">复制地址</button>
           <a class="btn btn-line" id="navLink" href="https://uri.amap.com/search?keyword=%E7%92%9F%E9%83%BD%E5%BA%9C&callnative=1" target="_blank" rel="noopener">高德地图导航</a>
+        </div>
+        <div class="wish">
+          <p class="wish-cap">放一盏孔明灯，给新家许个愿</p>
+          <form class="wish-form" id="wishForm">
+            <label class="sr" for="wishInput">心愿</label>
+            <input class="inp" id="wishInput" maxlength="12" placeholder="写下心愿，例如：岁岁平安" autocomplete="off">
+            <button class="btn btn-gold" type="submit">点灯</button>
+          </form>
         </div>      </div>
     </div>
   </section>
