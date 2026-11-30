@@ -14,6 +14,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const INFO = {
   host: '汪俞伯',
   address: '璟都府12栋602',
+  url: 'https://bsq415.github.io/housewarming-2026/',
   // 2026-12-06 12:00 北京时间 = 04:00 UTC
   start: Date.UTC(2026, 11, 6, 4, 0, 0),
   ey: 2026, em: 12, ed: 6,
