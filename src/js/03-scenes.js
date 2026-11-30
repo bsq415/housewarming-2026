@@ -77,7 +77,8 @@ const Gate = (() => {
       gate.classList.add('open');
       if (Sound.on) Sound.startMusic(0);
       const r = $('#doors').getBoundingClientRect();
-      FX.burst(r.left + r.width / 2, r.top + r.height * .55, { n: 60, pal: 'gold', power: 8, sparks: .5, flowers: 10 });
+      const viaGL = GLDoor.play(r);
+      FX.burst(r.left + r.width / 2, r.top + r.height * .55, viaGL ? { n: 18, pal: 'gold', power: 6, sparks: .3, flowers: 8 } : { n: 60, pal: 'gold', power: 8, sparks: .5, flowers: 10 });
     }, 640);
     setTimeout(() => {
       gate.classList.add('through');
