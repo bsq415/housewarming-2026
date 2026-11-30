@@ -1,10 +1,3 @@
-/*
-  VOICE   喜庆而克制：朱门、金箔、宣纸、灯火。像一封真正递到手里的请柬。
-  IDEA    叩门入宅 —— 先在门外敲门环，门开后走进一封展开的家书与吉日。
-  PICTURE 朱漆大门（匾额/对联/灯笼/门钉/铺首）→ 金箔标题 → 八行笺 → 手撕日历 → 十二时辰盘 → 万家灯火楼宇
-  COLOUR  朱红主导，金为辅，宣纸底；夜景一段用深靛承托灯光
-  TYPE    马善政楷书（题字）+ 思源宋体（正文）+ Cormorant（数字）
-*/
 @property --sx { syntax: '<percentage>'; inherits: true; initial-value: 30%; }
 
 :root {

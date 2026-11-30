@@ -15,7 +15,7 @@
       <div class="pg-top"><span>${d.getUTCFullYear()}年${d.getUTCMonth() + 1}月</span><span>丙午年</span></div>
       <div class="pg-num">${d.getUTCDate()}</div>
       <div class="pg-week">${WEEK[dow]}</div>
-      <div class="pg-lunar">农历${lunarOf(t)}</div>
+      ${isEv ? `<div class="pg-lunar">农历${lunarOf(t)}</div>` : ''}
       <div class="pg-bless brush">${bless}</div>
       ${isEv ? '<div class="pg-stamp brush">汪府家宴</div>' : ''}
     </div>`;
